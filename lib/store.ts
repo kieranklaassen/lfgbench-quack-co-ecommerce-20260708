@@ -85,6 +85,7 @@ export const useStore = create<StoreState>()(
           );
           if (existing) {
             return {
+              lastOrder: null,
               items: state.items.map((item) =>
                 item.lineId === existing.lineId
                   ? {
@@ -108,7 +109,7 @@ export const useStore = create<StoreState>()(
             imageHue: product.imageHue,
             accent: product.accent,
           };
-          return { items: [...state.items, line] };
+          return { items: [...state.items, line], lastOrder: null };
         });
       },
       addCustom: (config, quantity = 1) => {
@@ -122,7 +123,7 @@ export const useStore = create<StoreState>()(
           quantity: qty,
           summary: buildCustomSummary(config),
         };
-        set((state) => ({ items: [...state.items, line] }));
+        set((state) => ({ items: [...state.items, line], lastOrder: null }));
       },
       updateQty: (lineId, quantity) => {
         const qty = Math.min(99, Math.max(1, quantity));
