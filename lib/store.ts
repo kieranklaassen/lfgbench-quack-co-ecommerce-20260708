@@ -144,8 +144,9 @@ export const useStore = create<StoreState>()(
       clearCheckoutDraft: () =>
         set({ shipping: null, billing: emptyBilling }),
       placeOrder: (cardLast4) => {
-        const { items, shipping, billing } = get();
+        const { items, shipping, billing, lastOrder } = get();
         if (!shipping || items.length === 0) return null;
+        if (lastOrder) return lastOrder;
         const order: LastOrder = {
           orderNumber: generateOrderNumber(),
           placedAt: new Date().toISOString(),

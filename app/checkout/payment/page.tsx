@@ -118,7 +118,12 @@ export default function PaymentPage() {
       router.replace("/cart/");
       return;
     }
-    router.push("/checkout/confirmation/");
+    try {
+      await router.push("/checkout/confirmation/");
+    } catch {
+      inFlight.current = false;
+      setSubmitting(false);
+    }
   }
 
   return (
