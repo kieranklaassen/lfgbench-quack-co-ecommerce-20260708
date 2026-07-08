@@ -6,11 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { OrderSummary } from "@/components/cart/cart-client";
 import { CheckoutProgress } from "@/components/checkout/checkout-progress";
+import { Field } from "@/components/checkout/field";
 import { useShippingGuard } from "@/components/checkout/checkout-guards";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useStore } from "@/lib/store";
 import {
   paymentSchema,
@@ -265,28 +265,6 @@ export default function PaymentPage() {
           <OrderSummary items={items} />
         </div>
       </div>
-    </div>
-  );
-}
-
-function Field({
-  label,
-  error,
-  children,
-}: {
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <Label className="mb-2 block">{label}</Label>
-      {children}
-      {error ? (
-        <p className="mt-1.5 text-sm text-destructive" role="alert">
-          {error}
-        </p>
-      ) : null}
     </div>
   );
 }

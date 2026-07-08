@@ -1,10 +1,9 @@
 "use client";
 
+import { CATEGORIES } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
-const filters = ["All", "Classic", "Limited Edition", "Themed"] as const;
-
-export type ShopFilter = (typeof filters)[number];
+export type ShopFilter = (typeof CATEGORIES)[number];
 
 export function CategoryFilter({
   value,
@@ -15,7 +14,7 @@ export function CategoryFilter({
 }) {
   return (
     <div className="flex flex-wrap gap-2" role="tablist" aria-label="Category">
-      {filters.map((filter) => (
+      {CATEGORIES.map((filter) => (
         <button
           key={filter}
           type="button"
